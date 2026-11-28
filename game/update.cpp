@@ -29,7 +29,7 @@ void Update::initGame(Bounds bound){
     things[i].type = CUBE;
     things[i].direction = Vector3Normalize({ dist(mt), dist(mt), dist(mt) });
     //things[i].velocity = dist(mt) * 100;
-    Utils::printVec3(things[i].direction);
+    //Utils::printVec3(things[i].direction);
   }
 }
 

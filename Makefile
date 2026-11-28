@@ -34,11 +34,15 @@ PROJECT_VERSION       ?= 1.0
 PROJECT_BUILD_PATH    ?= ./build
 PROJECT_SOURCE_FILES  ?= \
     main.cpp \
-		screen_logo.cpp \
 		game/*.cpp
 
 # raylib library variables
+ifeq ($(PLATFORM), PLATFORM_WEB)
+	RAYLIB_PATH ?= $(HOME)/games/raylib-webgl2
+endif
+
 RAYLIB_PATH           ?= $(HOME)/games/raylib
+
 RAYLIB_INCLUDE_PATH   ?= $(RAYLIB_PATH)/src
 RAYLIB_LIB_PATH       ?= $(RAYLIB_PATH)/src
 # Library type used for raylib: STATIC (.a) or SHARED (.so/.dll)
@@ -157,7 +161,7 @@ CFLAGS = -Wall -D_DEFAULT_SOURCE -Wno-missing-braces -Wno-unused-value -Wno-unus
 #CFLAGS += -Wextra -Wmissing-prototypes -Wstrict-prototypes
 
 ifeq ($(PLATFORM),PLATFORM_WEB)
-    CFLAGS += -std=c++17
+    CFLAGS += -std=c++17 -sMIN_WEBGL_VERSION=2 -sMAX_WEBGL_VERSION=2
 else
     CFLAGS += -std=c++17
 endif

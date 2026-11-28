@@ -5,6 +5,7 @@
 #include <stdio.h>
 #pragma once
 
+enum GameScreen { UNKNOWN = -1, GAME = 0 };
 
 namespace Renderer {
   extern Camera3D camera;

@@ -1,5 +1,4 @@
 #include "raylib.h"
-#include "screens.h"
 #include "./game/modules.h"
 
 GameScreen currentScreen = GAME;
@@ -27,6 +26,7 @@ Bounds bound = {{ -15, -15, -15 }, { 15 , 15, 15 }};
 
 int main(void)
 {
+  SetTraceLogLevel(LOG_ALL);
   InitWindow(screenWidth, screenHeight, "Template");
   InitAudioDevice();
 
@@ -44,7 +44,6 @@ int main(void)
   //Unload current screen before closing
   switch (currentScreen)
   {
-    case LOGO: UnloadLogoScreen(); break;
     default: break;
   }
 
@@ -60,7 +59,6 @@ static void ChangeToScreen(GameScreen screen)
   // Unload current screen
   switch (currentScreen)
   {
-    case LOGO: UnloadLogoScreen(); break;
     case GAME: Renderer::unloadRenderer(); break;
     default: break;
   }
@@ -68,7 +66,6 @@ static void ChangeToScreen(GameScreen screen)
   // Init next screen
   switch (screen)
   {
-    case LOGO: InitLogoScreen(); break;
     default: break;
   }
 
@@ -101,14 +98,12 @@ static void UpdateTransition(void)
       // Unload current screen
       switch (transFromScreen)
       {
-        case LOGO: UnloadLogoScreen(); break;
         default: break;
       }
 
       // Load next screen
       switch (transToScreen)
       {
-        case LOGO: InitLogoScreen(); break;
         default: break;
       }
 
@@ -116,7 +111,6 @@ static void UpdateTransition(void)
 
       switch(currentScreen)
       {
-        case LOGO: UpdateLogoScreen(); break;
         default: break;
       }
 
@@ -159,13 +153,6 @@ static void UpdateDrawFrame(void)
       case GAME:
         Update::updateGame();
         break;
-      case LOGO:
-        {
-          UpdateLogoScreen();
-
-          if (FinishLogoScreen()) TransitionToScreen(LOGO);
-
-        } break;
       default: break;
     }
   }
@@ -180,7 +167,6 @@ static void UpdateDrawFrame(void)
 
   switch(currentScreen)
   {
-    case LOGO: DrawLogoScreen(); break;
     case GAME: Renderer::drawGame(Update::things); break;
     default: break;
   }

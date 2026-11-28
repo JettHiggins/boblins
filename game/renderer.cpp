@@ -2,6 +2,11 @@
 #include <raylib.h>
 #include <raymath.h>
 
+#if defined(PLATFORM_DESKTOP)
+  #define GLSL_VERSION 330
+#else
+  #define GLSL_VERSION 300
+#endif
 Camera3D Renderer::camera = { 0 };
 bool Renderer::cameraLock = false;
 
@@ -21,7 +26,9 @@ void Renderer::unloadRenderer(){
 }
 
 void Renderer::initRenderer(Bounds bound){
-  shader = LoadShader("resources/vertex.glsl", "resources/fragment.glsl");
+  printf("GLSL Version: %i\n", GLSL_VERSION);
+
+  shader = LoadShader(TextFormat("resources/shaders/vertex%i.glsl", GLSL_VERSION), TextFormat("resources/shaders/fragment%i.glsl", GLSL_VERSION));
 
   shader.locs[SHADER_LOC_MATRIX_MVP] = GetShaderLocation(shader, "mvp");
 
@@ -72,7 +79,8 @@ void Renderer::drawGame(const Thing* things){
       Material& mat = model.materials[model.meshMaterial[i]];
       DrawMeshInstanced(mesh, mat, &transforms[1], MAX_THINGS - 1);
     }
-    // DrawCubeV(cubePos, size, ColorAlpha(SKYBLUE, 0.5f));
+    DrawCubeV(cubePos, size, ColorAlpha(SKYBLUE, 0.20f));
+    DrawCubeWiresV(cubePos, size, BLACK);
   EndMode3D();
   Gui::DrawSliders();
 }
